@@ -27,7 +27,7 @@ class BlogTests(TestCase):
         response = self.client.get("/")
         self.assertEqual(response.status_code, 200)
 
-    def test_url_exists_at_correct_location_listview(self):
+    def test_url_exists_at_correct_location_detailview(self):
         response = self.client.get("/post/1/")
         self.assertEqual(response.status_code, 200)
 
@@ -46,4 +46,22 @@ class BlogTests(TestCase):
         self.assertContains(response, "A good title")
         self.assertTemplateUsed(response, "post_detail.html")
 
+    def test_post_createview(self):
+            response = self.client.post(
+                reverse("post_new"),
+                {
+                    "title": "New title",
+                    "body" : "New text",
+                    "author" : self.user.pk,
+                },
+            )
 
+    def test_post_updateview(self):
+         response = self.client.post(
+              reverse("post_edit", args="1"),
+              {
+                   "title":"Update title",
+                   "body":"Updated text",
+              }
+         )
+    
